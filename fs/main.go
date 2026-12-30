@@ -9,6 +9,6 @@ import (
 func main() {
 	switch os.Args[1] {
 	case "list":
-		commands.List(os.Args[2:]...)
+		commands.List(os.Args[2:])
 	}
 }

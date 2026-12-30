@@ -1,22 +1,59 @@
 package commands
 
 import (
+	"fmt"
 	"log/slog"
 	"os"
-	"os/exec"
+	"path/filepath"
 )
 
-func List(args ...string) {
+func readDir(dir string, aflag bool) error {
+	enteries, err := os.ReadDir(dir)
 
-	cmd := exec.Command("ls", args...)
-
-	cmd.Stderr = os.Stderr
-	cmd.Stdout = os.Stdout
-
-	err := cmd.Run()
 	if err != nil {
-		slog.Error("List failed", "err", err)
+		slog.Info("The CLI is not able to read dir of the dir", "dir", dir)
+		return err
+	}
+
+	for _, entry := range enteries {
+		if !aflag {
+			if string(entry.Name()[0]) == "." {
+				continue
+			}
+
+		}
+		if entry.IsDir() {
+			fmt.Print(entry.Name()+"/", "\n")
+			continue
+
+		}
+		fmt.Print(entry.Name(), "\n")
+	}
+	return nil
+}
+
+func List(args []string) {
+
+	// TODO: 1. -a and 2. directory
+	dir, err := os.Getwd()
+
+	if err != nil {
+		slog.Info("The cli don't have the permission to read the CWD")
 		panic(err)
 	}
+	aflag := false
+	if len(args) >= 1 {
+		homeDir, err := os.UserHomeDir()
+		if err != nil {
+			slog.Error("CLI doesn't have permission to get home dir", "error", err)
+		}
+		dir = filepath.Join(homeDir, args[0])
+		slog.Info("finaldir", ":", dir)
+
+	}
+	if len(args) > 1 && args[1] == "-a" {
+		aflag = true
+	}
+	err = readDir(dir, aflag)
 
 }
