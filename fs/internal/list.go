@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"log/slog"
 	"os"
 	"os/exec"
 )
@@ -14,6 +15,7 @@ func List(args ...string) {
 
 	err := cmd.Run()
 	if err != nil {
+		slog.Error("List failed", "err", err)
 		panic(err)
 	}
 
