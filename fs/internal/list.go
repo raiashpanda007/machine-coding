@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -11,6 +12,11 @@ func readDir(dir string, aflag bool) error {
 	enteries, err := os.ReadDir(dir)
 
 	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			slog.Error("Directory does not exist")
+			return err
+		}
+
 		slog.Info("The CLI is not able to read dir of the dir", "dir", dir)
 		return err
 	}
