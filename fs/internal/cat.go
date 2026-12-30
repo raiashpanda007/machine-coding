@@ -28,12 +28,7 @@ func Cat(path string) {
 	buffer := make([]byte, 1024)
 	for {
 		n, err := reader.Read(buffer)
-		if err != nil {
-			// rn not know kind of errs can occur here.
-			if err == io.EOF {
-				fmt.Print("\n----------------File ends----------------\n")
-				return
-			}
+		if err != nil && err != io.EOF {
 			panic(err)
 		}
 		if n == 0 {
