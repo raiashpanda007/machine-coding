@@ -62,7 +62,7 @@ func List(args []string) {
 	}
 	err = readDir(dir, aflag)
 	if err != nil {
-		panic(err)
+		return
 	}
 
 }

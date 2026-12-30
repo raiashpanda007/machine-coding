@@ -10,5 +10,7 @@ func main() {
 	switch os.Args[1] {
 	case "list":
 		commands.List(os.Args[2:])
+	case "cat":
+		commands.Cat(os.Args[2])
 	}
 }
