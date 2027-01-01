@@ -1,0 +1,30 @@
+package main
+
+import (
+	"log/slog"
+	"os"
+	"os/exec"
+
+	runnner "github.com/raiashpanda007/process-runner/internal"
+)
+
+func main() {
+
+	if len(os.Args) == 0 {
+		slog.Info("NO COMMAND FOUND")
+		os.Exit(1)
+	}
+
+	_, err := exec.LookPath(os.Args[1])
+	if err != nil {
+		slog.Error("Command not found")
+		os.Exit(1)
+	}
+
+	err = runnner.Runner(os.Args[1:]...)
+	if err != nil {
+		slog.Error("Error occured when running ... the command", "error", err)
+		os.Exit(0)
+	}
+
+}
