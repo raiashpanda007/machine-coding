@@ -1,6 +1,9 @@
+// Learning ....
+// if process ends ... it's exit code tells you it ended . “
 package main
 
 import (
+	"errors"
 	"log/slog"
 	"os"
 	"os/exec"
@@ -24,7 +27,15 @@ func main() {
 	err = runnner.Runner(os.Args[1:]...)
 	if err != nil {
 		slog.Error("Error occured when running ... the command", "error", err)
-		os.Exit(0)
+		// this is the error exit code handling .
+		var exitErr *exec.ExitError
+
+		if errors.As(err, &exitErr) {
+			os.Exit(exitErr.ExitCode())
+		}
+		os.Exit(1)
 	}
+
+	os.Exit(0)
 
 }
