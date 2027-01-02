@@ -31,6 +31,7 @@ func main() {
 		var exitErr *exec.ExitError
 
 		if errors.As(err, &exitErr) {
+			slog.Info("exit status", exitErr.ExitCode())
 			os.Exit(exitErr.ExitCode())
 		}
 		os.Exit(1)
